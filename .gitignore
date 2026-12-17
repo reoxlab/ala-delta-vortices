@@ -5,6 +5,3 @@ frames/
 casos/*/processor*
 
 casos/
-frames/
-graphify-out/
-__pycache__/

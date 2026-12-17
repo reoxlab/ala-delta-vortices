@@ -56,6 +56,6 @@ for ruta in sorted(Path('casos').glob('*/0.12')):
     probe.Update()
     vel=array(probe.GetOutput().GetPointData().GetArray('U')).reshape(16,49,24,3)
     error=np.sqrt(np.mean(np.sum((vel-vel[:,::-1]*[1,-1,1])**2,axis=-1)))/10
-    datos[nombre]=dict(celdas=m.GetNumberOfCells(),CL=float(cl[-100:].mean()),CL_anterior=float(cl[-200:-100].mean()),sigma=float(cl[-100:].std()),asimetria_RMS=error,estallido_m=None)
+    datos[nombre]=dict(celdas=m.GetNumberOfCells(),sustentacion_N=float(cl[-100:].mean()*60*.09/np.tan(np.deg2rad(65))),CL=float(cl[-100:].mean()),CL_anterior=float(cl[-200:-100].mean()),sigma=float(cl[-100:].std()),asimetria_RMS=error,estallido_m=None)
     np.savez_compressed(base/'puntos',p=p,q=q,mask=mask,xyz=xyz)
 Path('resultados/medidas.json').write_text(json.dumps(datos,indent=2)+'\n')
