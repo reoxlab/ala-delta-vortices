@@ -6,7 +6,7 @@ Al incidir el aire a 10 m/s sobre un ala delta de 0,30 m de cuerda y 65° de fle
 
 Se unieron dos pirámides con una base triangular común, de 0,280 m de envergadura. Los vértices superior e inferior se situaron a 0,20 m del ápice y a 6 mm del plano medio. El espesor máximo es de 12 mm. Se tomó una densidad de 1,2 kg/m³ y una viscosidad cinemática de 1,5 × 10⁻⁵ m²/s. El número de Reynolds referido a la cuerda es 200 000.
 
-Se usó OpenFOAM 14 en HAL con el módulo incompressibleFluid, el acoplamiento PIMPLE con un corrector exterior y dos de presión, y las ecuaciones de Navier-Stokes promediadas de Reynolds en régimen transitorio (URANS) con el modelo k-ω SST de transporte de esfuerzos cortantes. Se empleó Euler implícito con pasos de 0,2 ms hasta 0,12 s. Se fijó la velocidad en las caras exteriores salvo en la salida, donde se fijó la presión relativa en cero. Se impuso adherencia en el ala.
+Se usó OpenFOAM 14 en local con el módulo incompressibleFluid, el acoplamiento PIMPLE con un corrector exterior y dos de presión, y las ecuaciones de Navier-Stokes promediadas de Reynolds en régimen transitorio (URANS) con el modelo k-ω SST de transporte de esfuerzos cortantes. Se empleó Euler implícito con pasos de 0,2 ms hasta 0,12 s. Se fijó la velocidad en las caras exteriores salvo en la salida, donde se fijó la presión relativa en cero. Se impuso adherencia en el ala.
 
 Gmsh generó tetraedros con tamaño nominal de 12 mm en torno al ala y la estela próxima. Se extendió el dominio desde −0,6 hasta 1,2 m en la dirección longitudinal y hasta ±0,6 m en las otras dos. Se usaron funciones de pared, sin capas prismáticas. El esquema convectivo de primer orden introduce difusión numérica. El número de Courant máximo local superó la unidad. Queda pendiente estudiar la sensibilidad al paso de tiempo y al tamaño del dominio.
 
@@ -37,14 +37,14 @@ Al extrapolar desde el origen la pendiente estimada a 10° se obtendría un C_L 
 
 ## Reproducción
 
-Desde la raíz en HAL, con Gmsh, Python 3 y OpenFOAM 14 instalados, se generan los casos en directorios nuevos con los siguientes comandos.
+Desde la raíz en local, con Gmsh, Python 3 y OpenFOAM 14 instalados, se generan los casos en directorios nuevos con los siguientes comandos.
 
 ```bash
 for a in 10 20 30; do bash scripts/hal.sh "$a" .012; done
 bash scripts/hal.sh 10_gruesa .015
 ```
 
-En Magi se necesitan NumPy, SciPy, Pillow, Matplotlib, VTK, ParaView con su módulo de Python, Xvfb, pytest y FFmpeg. Se conserva el último tiempo en ambos equipos. Para repetir únicamente el montaje se puede comenzar en render.py con los archivos de resultados incluidos, Montserrat y el tema normalizado en las rutas de scripts/render.py.
+En el equipo local se necesitan NumPy, SciPy, Pillow, Matplotlib, VTK, ParaView con su módulo de Python, Xvfb, pytest y FFmpeg. Se conserva el último tiempo en ambos equipos. Para repetir únicamente el montaje se puede comenzar en render.py con los archivos de resultados incluidos, Montserrat y el tema normalizado en las rutas de scripts/render.py.
 
 ```bash
 bash scripts/traer.sh
@@ -57,4 +57,4 @@ python3 scripts/render.py
 bash scripts/verificar.sh
 ```
 
-Se incluye la portada del segundo 30 con el título del vídeo. Los textos de publicación quedan para revisión de Francisco. La música propia se distribuye bajo CC0 1.0.
+Se incluye la portada del segundo 30 con el título del vídeo. La música propia se distribuye bajo CC0 1.0.
